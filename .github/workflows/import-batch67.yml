@@ -1,0 +1,25 @@
+name: import-batch67
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and unpack batch06+07 audio
+        run: |
+          set -e
+          curl -fL "https://muse.ai/files/1545260798663852/2353236425473091/gzqy2nopxg99jpqcpyg7stkc/batch06-audio.zip" -o b6.zip
+          curl -fL "https://muse.ai/files/1545260798663852/29834433839545241/n3o8va4pgj5mo40zeu8m4so3/batch07-audio.zip" -o b7.zip
+          unzip -o -q b6.zip
+          unzip -o -q b7.zip
+          rm -f b6.zip b7.zip .github/workflows/import-batch67.yml
+          if [ -d audio/audio ]; then cp -r audio/audio/* audio/ && rm -rf audio/audio; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "add listening batch06+07 audio (200 files)"
+          git push origin main
