@@ -1,0 +1,31 @@
+name: import-batch0820
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack
+        run: |
+          for u in \
+          https://muse.ai/files/1545260798663852/2408301240025620/58tn2hjk7752d8sqqqafsgd0/batch08-audio.zip \
+          https://muse.ai/files/1545260798663852/1012607201496257/roj6iu492q817drj8dyrr7vn/batch09-audio.zip \
+          https://muse.ai/files/1545260798663852/1204146368797527/vax09vv4t2de69bfhfdy0h88/batch10-audio.zip \
+          https://muse.ai/files/1545260798663852/1456350644236199/v2d19xvdf7bjam0zynan5em9/batch11-audio.zip \
+          https://muse.ai/files/1545260798663852/1877318546751700/wswmk96vbt7b1167mygj400j/batch12-audio.zip \
+          https://muse.ai/files/1545260798663852/1174248725239856/29d27l1j6lcev3nbf5q8bx3q/batch13-audio.zip \
+          https://muse.ai/files/1545260798663852/1728330818953008/wunji3gf4tcf7sb0p56a40m8/batch14-audio.zip \
+          https://muse.ai/files/1545260798663852/1707545324296224/nyi0n5b4vmnak4l5qnp8qnls/batch15-audio.zip \
+          https://muse.ai/files/1545260798663852/1045920821189695/56yvemicdxz3vcir5aoht8q8/batch16-audio.zip \
+          https://muse.ai/files/1545260798663852/2286522755229720/stnn910zbzwgmrb2jplp4hbq/batch17-audio.zip \
+          https://muse.ai/files/1545260798663852/1838667894012790/ercy5bid0zs63mbup9ypfqfl/batch18-audio.zip \
+          https://muse.ai/files/1545260798663852/2763944694062274/k0lt7zaypmfwcd9byqmh7pbz/batch19-audio.zip \
+          https://muse.ai/files/1545260798663852/1283577280772632/kp2sq13pjk00qb5trm8rhqv5/batch20-audio.zip ; do curl -L -o /tmp/b.zip "$u" && unzip -o -q /tmp/b.zip; done
+          rm -f .github/workflows/import-batch0820.yml
+          git config user.name millevoiles
+          git config user.email admin@assmv.fr
+          git add -A
+          git commit -m "import listening batch08-20 audio" || echo nothing
+          git push
